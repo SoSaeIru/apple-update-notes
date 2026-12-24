@@ -59,9 +59,10 @@ def main():
             if new and item.get(kind) != new:
                 item[kind] = new
                 changed = True
-    # Preserve the last successful check date; do not rewrite on every no-change run.
-    if changed:
-        data["last_checked"] = datetime.now(timezone.utc).date().isoformat()
+    # Publish the last successful verification day (Korea time), even without a release.
+    checked = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+    if data.get("last_checked") != checked or changed:
+        data["last_checked"] = checked
         data["source"] = SOURCE
         DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Official release check OK. Changed:", changed)
