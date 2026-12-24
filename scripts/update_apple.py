@@ -36,7 +36,10 @@ def collect(html):
         kind = "beta" if re.search(r"\bbeta\b|\bRC\b", version, re.I) else "stable"
         entry = {"version": version, "build": match.group("build"), "date": date.isoformat()}
         cur = found.setdefault(family, {}).get(kind)
-        if not cur or entry["date"] > cur["date"]:
+        # Never let a newly patched *older OS major version* replace the latest OS.
+        # Example: an iOS 18 security update should not supersede iOS 27.
+        number = lambda e: tuple(int(x) for x in e["version"].split()[0].split("."))
+        if not cur or (number(entry), entry["date"]) > (number(cur), cur["date"]):
             found[family][kind] = entry
     return found
 
@@ -59,6 +62,13 @@ def main():
             if new and item.get(kind) != new:
                 item[kind] = new
                 changed = True
+        # A beta superseded by an equal or newer stable release is not current.
+        stable = item.get("stable")
+        beta = item.get("beta")
+        number = lambda e: tuple(int(x) for x in e["version"].split()[0].split("."))
+        if stable and beta and number(stable) >= number(beta):
+            item["beta"] = None
+            changed = True
     # Publish the last successful verification day (Korea time), even without a release.
     checked = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
     if data.get("last_checked") != checked or changed:
