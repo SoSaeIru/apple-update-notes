@@ -1,0 +1,163 @@
+{
+  "last_checked": "2026-12-24",
+  "source": "https://developer.apple.com/news/releases/",
+  "devices": [
+    {
+      "id": "iphone",
+      "name": "iPhone",
+      "os": "iOS",
+      "icon": "📱",
+      "group": "mobile",
+      "stable": {
+        "version": "27.3.1",
+        "build": "24C101",
+        "date": "2026-12-21"
+      },
+      "beta": {
+        "version": "27.4 beta 1 v2",
+        "build": "24D5036l",
+        "date": "2026-12-22"
+      },
+      "note": "정식/베타 버전과 빌드는 Apple 공식 릴리스 기록 기준입니다. 세부 변경점과 한국 제공 여부는 공식 릴리스 노트 및 기기 설정에서 확인하세요.",
+      "support": "https://support.apple.com/en-us/150281"
+    },
+    {
+      "id": "ipad",
+      "name": "iPad",
+      "os": "iPadOS",
+      "icon": "▣",
+      "group": "mobile",
+      "stable": {
+        "version": "27.3.1",
+        "build": "24C101",
+        "date": "2026-12-21"
+      },
+      "beta": {
+        "version": "27.4 beta 1 v2",
+        "build": "24D5036l",
+        "date": "2026-12-22"
+      },
+      "note": "정식/베타 버전과 빌드는 Apple 공식 릴리스 기록 기준입니다. 세부 변경점과 한국 제공 여부는 공식 릴리스 노트 및 기기 설정에서 확인하세요.",
+      "support": "https://support.apple.com/en-us/150281"
+    },
+    {
+      "id": "mac",
+      "name": "Mac",
+      "os": "macOS",
+      "icon": "💻",
+      "group": "computer",
+      "stable": {
+        "version": "27.3.1",
+        "build": "26C91",
+        "date": "2026-12-21"
+      },
+      "beta": {
+        "version": "27.4 beta 1 v2",
+        "build": "26D5036l",
+        "date": "2026-12-22"
+      },
+      "note": "정식/베타 버전과 빌드는 Apple 공식 릴리스 기록 기준입니다. 세부 변경점과 한국 제공 여부는 공식 릴리스 노트 및 기기 설정에서 확인하세요.",
+      "support": "https://support.apple.com/ko-kr/108382"
+    },
+    {
+      "id": "watch",
+      "name": "Apple Watch",
+      "os": "watchOS",
+      "icon": "⌚",
+      "group": "wearable",
+      "stable": {
+        "version": "27.3.1",
+        "build": "24S320",
+        "date": "2026-12-21"
+      },
+      "beta": {
+        "version": "27.4 beta 1 v2",
+        "build": "24S5531l",
+        "date": "2026-12-22"
+      },
+      "note": "정식/베타 버전과 빌드는 Apple 공식 릴리스 기록 기준입니다. 세부 변경점과 한국 제공 여부는 공식 릴리스 노트 및 기기 설정에서 확인하세요.",
+      "support": "https://support.apple.com/en-us/150290"
+    },
+    {
+      "id": "tv",
+      "name": "Apple TV",
+      "os": "tvOS",
+      "icon": "📺",
+      "group": "home",
+      "stable": {
+        "version": "27.3.1",
+        "build": "24K330",
+        "date": "2026-12-21"
+      },
+      "beta": {
+        "version": "27.4 beta 1 v2",
+        "build": "24K5531l",
+        "date": "2026-12-22"
+      },
+      "note": "정식/베타 버전과 빌드는 Apple 공식 릴리스 기록 기준입니다. 세부 변경점과 한국 제공 여부는 공식 릴리스 노트 및 기기 설정에서 확인하세요.",
+      "support": "https://support.apple.com/en-us/100100"
+    },
+    {
+      "id": "vision",
+      "name": "Vision Pro",
+      "os": "visionOS",
+      "icon": "◉",
+      "group": "vision",
+      "stable": {
+        "version": "27.3.1",
+        "build": "24N340",
+        "date": "2026-12-21"
+      },
+      "beta": {
+        "version": "27.4 beta 1 v2",
+        "build": "24N5531k",
+        "date": "2026-12-22"
+      },
+      "note": "정식/베타 버전과 빌드는 Apple 공식 릴리스 기록 기준입니다. 세부 변경점과 한국 제공 여부는 공식 릴리스 노트 및 기기 설정에서 확인하세요.",
+      "support": "https://support.apple.com/en-us/100100"
+    },
+    {
+      "id": "homeview",
+      "name": "HomeView",
+      "os": "HomeView Software",
+      "icon": "🏠",
+      "group": "home",
+      "stable": {
+        "version": "27.3.1",
+        "build": "24V690",
+        "date": "2026-12-21"
+      },
+      "beta": null,
+      "note": "Apple 공식 개발자 릴리스 목록에 표시되는 버전입니다.",
+      "support": "https://developer.apple.com/news/releases/"
+    },
+    {
+      "id": "homepod",
+      "name": "HomePod",
+      "os": "HomePod 소프트웨어",
+      "icon": "🔈",
+      "group": "home",
+      "stable": {
+        "version": "27.3.1",
+        "build": "",
+        "date": "2026-12-21"
+      },
+      "beta": null,
+      "note": "정식 배포 확인. 자세한 변경점은 Apple 지원 문서에서 확인하세요. 새 기능이 없는데 있다고 단정하지 않습니다.",
+      "support": "https://support.apple.com/en-us/150298",
+      "manual": true
+    },
+    {
+      "id": "airpods",
+      "name": "AirPods",
+      "os": "모델별 펌웨어",
+      "icon": "🎧",
+      "group": "wearable",
+      "stable": null,
+      "beta": null,
+      "note": "AirPods의 최신 펌웨어는 모델마다 다릅니다. 전체 모델에 공통 버전 하나를 적용하지 않습니다.",
+      "support": "https://support.apple.com/ko-kr/106340",
+      "manual": true
+    }
+  ]
+}
