@@ -34,7 +34,7 @@ footer{background:#e7edf5;color:#64768c;padding:24px 18px;font-size:13px}footer 
 .section-tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:#f3f6fa;padding:8px 0;border-bottom:1px solid #dce5f0}
 .section-tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:11px;font-size:15px;text-align:center;padding:9px 8px;color:#415574;transition:background-color .15s}
 .section-tabs a[aria-selected="true"]{color:white;background:#142c51;border-color:#142c51}
-.tab-panel{scroll-margin-top:72px}.tab-panel h2{margin-top:22px}.feature{scroll-margin-top:76px}
+.tab-panel{scroll-margin-top:72px}.tab-panel h2{margin-top:22px}details[name="note-accordion"]{scroll-margin-top:76px}
 #sources{scroll-margin-top:76px;margin-top:22px}.source-box>summary{padding:14px 16px;font-weight:700;color:#415574;display:flex;justify-content:space-between;align-items:center}
 .source-box>summary .chev{margin-left:12px}.source-box .notice{margin:0;border-radius:0;border:0;background:white;padding:8px 16px 16px}
 .feature-advanced{margin:8px 0 12px;box-shadow:none;border-radius:10px}.feature-advanced>summary{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:13px;font-weight:700;color:#536580;min-height:44px}.feature-advanced .feature-selects{padding:0 12px 12px;margin:0}
@@ -77,7 +77,7 @@ footer{background:#e7edf5;color:#64768c;padding:24px 18px;font-size:13px}footer 
   <label>기기<select id="featureDevice"><option value="">전체 기기</option></select></label>
   <label>활용 목적<select id="featureCategory"><option value="">전체 분류</option></select></label>
  </div>
- <details class="feature-advanced" id="featureAdvanced"><summary><span id="advancedLabel">상세 필터 · 정렬</span> <span class="chev">⌄</span></summary><div class="feature-selects">
+ <details name="note-accordion" class="feature-advanced" id="featureAdvanced"><summary><span id="advancedLabel">상세 필터 · 정렬</span> <span class="chev">⌄</span></summary><div class="feature-selects">
   <label>숙련도<select id="featureLevel"><option value="">전체</option></select></label>
   <label>제공 상태<select id="featureAvailability"><option value="">전체</option></select></label>
   <label>한국 지원<select id="featureKorea"><option value="">전체</option></select></label>
@@ -91,7 +91,7 @@ footer{background:#e7edf5;color:#64768c;padding:24px 18px;font-size:13px}footer 
 </div>
 <div id="rankingPanel" hidden><h3>방문자 별점 순위</h3><p class="rank-note">직접 써본 기능의 평균 별점과 평가 수를 비교합니다. 3건 미만은 평가 중으로 표시하고, 평균이 같으면 평가 수가 많은 순서로 정렬합니다.</p><button id="rankRefresh" type="button">순위 새로고침</button><p id="rankStatus" role="status" aria-live="polite"></p><div id="rankList" class="rank-list"></div></div>
 </section>
-<details id="sources" class="source-box"><summary>공식 출처·운영 기준 <span class="chev">⌄</span></summary>
+<details name="note-accordion" id="sources" class="source-box"><summary>공식 출처·운영 기준 <span class="chev">⌄</span></summary>
 <div class="notice"><p class="sub">자동 수집에 문제가 발생하면 마지막으로 검증된 정보가 유지됩니다. 웹페이지의 확인일과 Apple 공식 링크를 함께 확인해 주세요.</p><p><a href="https://developer.apple.com/news/releases/" target="_blank" rel="noopener">Apple Developer 릴리스·빌드 목록</a></p><p><a href="https://support.apple.com/en-us/100100" target="_blank" rel="noopener">Apple 보안 업데이트</a></p><p><a href="https://support.apple.com/ko-kr/106340" target="_blank" rel="noopener">AirPods 펌웨어 안내</a></p><p><a href="https://support.apple.com/ko-kr/118575" target="_blank" rel="noopener">iPhone·iPad 업데이트 사용법</a></p><p>즐겨찾기와 관심 기기는 이 브라우저에 저장됩니다. 별점은 임의로 생성된 브라우저 식별값과 기능 ID, 점수를 집계 서버에 전송하며 이름이나 연락처 입력은 필요하지 않습니다. 평가 취소 기능으로 본인의 평가를 삭제할 수 있습니다. 브라우저 데이터를 삭제하거나 다른 기기를 사용하면 별도의 평가로 집계될 수 있습니다.</p></div></details>
 </main>
 <footer><div class="foot"><p><b>애플 업데이트 노트</b> · Apple과 제휴하거나 Apple이 운영하는 사이트가 아닙니다.</p><p>공식 릴리스 메타데이터 정기 확인 · 기능 설명 별도 검증 · 기준일 <span id="lastDate">확인 중</span></p></div></footer>
@@ -120,7 +120,7 @@ function deviceHighlight(x){const d=releaseHighlights[x.id];return d&&x.stable?.
 function favoriteButton(type,id,set){return '<button type="button" class="favorite-action" data-favtype="'+type+'" data-favid="'+esc(id)+'" aria-pressed="'+set.has(id)+'">'+(set.has(id)?'★ 저장됨':'☆ '+(type==="device"?'관심 기기 등록':'즐겨찾기'))+'</button>'}
 
 function version(x){return x?esc(x.version)+(x.build?" · "+esc(x.build):""):"기종별 공식 확인"}
-function deviceCard(x){return '<details class="row" data-group="'+esc(x.group)+'" data-device="'+esc(x.name)+'" data-search="'+esc(clean([x.name,deviceAliases[x.name]||"",x.os,x.stable?.version,x.stable?.build,x.stable?.date,x.beta?.version,x.beta?.build,x.beta?.date,x.note].join(" ")))+'"><summary class="device-summary"><span class="name">'+esc(x.icon||"●")+' '+esc(x.name)+'<small>'+esc(x.os)+'</small></span><span class="stable">'+version(x.stable)+'</span><span class="beta">'+(x.beta?"베타 "+version(x.beta):"베타 확인 없음")+'</span><span class="date">'+esc(x.stable?.date||"기기별 확인")+'</span><span class="chev">⌄</span></summary><div class="more"><span class="pill">공식 릴리스 확인</span> '+(x.beta?'<span class="pill warn">개발자 베타</span>':"")+'<h3>업데이트 안내</h3><p>'+esc(x.note||"세부 기능은 공식 릴리스 노트를 확인하세요.")+'</p>'+deviceHighlight(x)+favoriteButton("device",x.name,favoriteDevices)+'<h3>버전과 빌드</h3><p>정식판: <b>'+version(x.stable)+'</b>'+(x.stable?" ("+esc(x.stable.date)+")":"")+'<br>베타: <b>'+version(x.beta)+'</b>'+(x.beta?" ("+esc(x.beta.date)+")":"")+'</p><p>기종·국가·언어·설치한 OS에 따라 실제 제공 버전이 다릅니다.</p><p><a href="'+allowed(x.support)+'" target="_blank" rel="noopener">Apple 공식 안내 확인</a> · <a href="https://developer.apple.com/news/releases/" target="_blank" rel="noopener">전체 배포 기록</a></p></div></details>'}
+function deviceCard(x){return '<details name="note-accordion" class="row" data-group="'+esc(x.group)+'" data-device="'+esc(x.name)+'" data-search="'+esc(clean([x.name,deviceAliases[x.name]||"",x.os,x.stable?.version,x.stable?.build,x.stable?.date,x.beta?.version,x.beta?.build,x.beta?.date,x.note].join(" ")))+'"><summary class="device-summary"><span class="name">'+esc(x.icon||"●")+' '+esc(x.name)+'<small>'+esc(x.os)+'</small></span><span class="stable">'+version(x.stable)+'</span><span class="beta">'+(x.beta?"베타 "+version(x.beta):"베타 확인 없음")+'</span><span class="date">'+esc(x.stable?.date||"기기별 확인")+'</span><span class="chev">⌄</span></summary><div class="more"><span class="pill">공식 릴리스 확인</span> '+(x.beta?'<span class="pill warn">개발자 베타</span>':"")+'<h3>업데이트 안내</h3><p>'+esc(x.note||"세부 기능은 공식 릴리스 노트를 확인하세요.")+'</p>'+deviceHighlight(x)+favoriteButton("device",x.name,favoriteDevices)+'<h3>버전과 빌드</h3><p>정식판: <b>'+version(x.stable)+'</b>'+(x.stable?" ("+esc(x.stable.date)+")":"")+'<br>베타: <b>'+version(x.beta)+'</b>'+(x.beta?" ("+esc(x.beta.date)+")":"")+'</p><p>기종·국가·언어·설치한 OS에 따라 실제 제공 버전이 다릅니다.</p><p><a href="'+allowed(x.support)+'" target="_blank" rel="noopener">Apple 공식 안내 확인</a> · <a href="https://developer.apple.com/news/releases/" target="_blank" rel="noopener">전체 배포 기록</a></p></div></details>'}
 const clean=s=>String(s??"").normalize("NFKC").toLocaleLowerCase().replace(/[\s·ㆍ_\-]+/g,"");
 const asArray=x=>Array.isArray(x)?x:[];
 const deviceAliases={"iPhone":"아이폰","iPad":"아이패드","Mac":"맥 맥북","Apple Watch":"애플워치 워치","AirPods":"에어팟","Apple TV":"애플TV 애플티비","HomePod":"홈팟","Vision Pro":"비전프로"};
@@ -153,7 +153,7 @@ function featureCard(x){
  const tags=[...asArray(x.devices),...asArray(x.categories)].map(t=>'<span class="feature-tag">'+esc(t)+'</span>').join("");
  const facts=[["지원 OS",x.os],["호환 기기",x.compatibility],["한국 지원",x.korea],["제공 상태",x.availability],["숙련도",x.level],["등록일",x.addedAt],["수정일",x.updatedAt],["최종 검증일",x.verifiedAt]].map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v||"기록 없음")+'</dd>').join("");
  const links=[{label:"Apple 공식 사용법",url:x.link},...asArray(x.sources)].map(s=>{const href=sourceUrl(s.url);return href?'<li><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a></li>':""}).join("");
- return '<details class="feature" id="feature-'+esc(x.id)+'"><summary><span class="pill">'+esc(x.status)+'</span><strong>'+esc(x.title)+'　⌄</strong><div class="feature-tags">'+tags+'</div><div class="desc">'+esc(x.benefit)+'</div><p class="feature-meta">'+esc(x.korea||"한국 지원 확인 필요")+' · '+esc(x.level||"난이도 미분류")+(x.verifiedAt?' · 검증 '+esc(x.verifiedAt):' · 검증일 미기록')+'</p><p class="rating-summary" data-rating-summary="'+esc(x.id)+'">'+ratingSummary(x.id)+'</p></summary><div class="more"><h3>지원 조건</h3><dl class="feature-facts">'+facts+'</dl><h3>따라 하기</h3><ol>'+asArray(x.steps).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><h3>주의사항</h3><p>'+esc(x.caution)+'</p><h3>공식 출처</h3><ul>'+links+'</ul>'+(videoId(x)?'<p><a class="pill" href="https://www.youtube.com/shorts/'+videoId(x)+'" target="_blank" rel="noopener noreferrer">▶ 불량가장 실제 사용 영상 보기</a></p>':'')+favoriteButton("feature",x.id,favoriteFeatures)+ratingBox(x.id)+'<p><a href="#feature-'+esc(x.id)+'">이 기능의 바로가기</a></p></div></details>'
+ return '<details name="note-accordion" class="feature" id="feature-'+esc(x.id)+'"><summary><span class="pill">'+esc(x.status)+'</span><strong>'+esc(x.title)+'　⌄</strong><div class="feature-tags">'+tags+'</div><div class="desc">'+esc(x.benefit)+'</div><p class="feature-meta">'+esc(x.korea||"한국 지원 확인 필요")+' · '+esc(x.level||"난이도 미분류")+(x.verifiedAt?' · 검증 '+esc(x.verifiedAt):' · 검증일 미기록')+'</p><p class="rating-summary" data-rating-summary="'+esc(x.id)+'">'+ratingSummary(x.id)+'</p></summary><div class="more"><h3>지원 조건</h3><dl class="feature-facts">'+facts+'</dl><h3>따라 하기</h3><ol>'+asArray(x.steps).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><h3>주의사항</h3><p>'+esc(x.caution)+'</p><h3>공식 출처</h3><ul>'+links+'</ul>'+(videoId(x)?'<p><a class="pill" href="https://www.youtube.com/shorts/'+videoId(x)+'" target="_blank" rel="noopener noreferrer">▶ 불량가장 실제 사용 영상 보기</a></p>':'')+favoriteButton("feature",x.id,favoriteFeatures)+ratingBox(x.id)+'<p><a href="#feature-'+esc(x.id)+'">이 기능의 바로가기</a></p></div></details>'
 }
 function applyFilters(){let visible=0;document.querySelectorAll('#devicesList [data-search]').forEach(el=>{const ok=(selected==="all"||el.dataset.group===selected)&&(!term.length||term.every(t=>el.dataset.search.includes(t)))&&(!deviceFavOnly||favoriteDevices.has(el.dataset.device));el.hidden=!ok;el.style.display=ok?"":"none";if(ok)visible++});$("#empty").style.display=!releasesLoaded||visible?"none":"block";$("#empty").textContent=deviceFavOnly&&!favoriteDevices.size?"아직 관심 기기가 없습니다. 전체 보기에서 기기를 열고 등록해 주세요.":"검색 결과가 없습니다.";$("#deviceCount").textContent=releasesLoaded?"검색 결과 "+visible+"개 / 전체 "+document.querySelectorAll("#devicesList [data-search]").length+"개":""}
 const featureInputs=["featureSearch","featureDevice","featureCategory","featureLevel","featureAvailability","featureKorea","featureSort"];
@@ -176,11 +176,31 @@ function options(id,key){
  el.replaceChildren(first,...values.map(v=>new Option(v,v)))
 }
 function resetFeatures(){featureFavOnly=false;featureDeviceOnly=false;$("#featureFavOnly").setAttribute("aria-pressed","false");$("#featureDeviceOnly").setAttribute("aria-pressed","false");featureInputs.forEach(id=>$("#"+id).value=id==="featureSort"?"new":"");page=1}
+// Open only one disclosure across the page; preserve filter values and votes.
+const accordionSelector='details[name="note-accordion"]';
+function openAccordion(el,reveal=false){
+ document.querySelectorAll(accordionSelector+'[open]').forEach(other=>{if(other!==el)other.open=false});
+ el.open=true;
+ if(reveal)requestAnimationFrame(()=>{
+  if(!el.isConnected||!el.open||!el.getClientRects().length)return;
+  const summary=el.querySelector('summary'),r=summary.getBoundingClientRect();
+  const minTop=Math.max(8,$("#sectionTabs").getBoundingClientRect().bottom+8);
+  // Closing a large preceding item can move the newly opened item above the viewport.
+  if(r.top<minTop||r.top>window.innerHeight-80)el.scrollIntoView({block:"start",behavior:"auto"});
+ });
+}
+document.addEventListener("click",e=>{
+ const summary=e.target.closest(accordionSelector+">summary");
+ if(!summary||e.defaultPrevented||e.button!==0)return;
+ const el=summary.parentElement;
+ if(el.open)return; // Native click still closes the current item.
+ e.preventDefault();openAccordion(el,true);
+});
 function openLinkedFeature(){
  const hash=location.hash;if(!hash.startsWith("#feature-"))return;
  const id=hash.slice(9);if(!features.some(x=>x.id===id))return;
  resetFeatures();const found=getMatches(),i=found.findIndex(x=>x.id===id);if(i<0)return;
- page=Math.floor(i/pageSize)+1;renderFeatures();const el=document.getElementById("feature-"+id);if(el){el.open=true;el.scrollIntoView({block:"start"})}
+ page=Math.floor(i/pageSize)+1;renderFeatures();const el=document.getElementById("feature-"+id);if(el){openAccordion(el);el.scrollIntoView({block:"start"})}
 }
 
 function toggleFilter(btn,val){btn.setAttribute("aria-pressed",String(val))}
@@ -217,7 +237,7 @@ function routeHash(scroll){
  if(h==="#features"||h==="#rankings"||h.startsWith("#feature-")){selectPanel("features");featureView(h==="#rankings");if(h==="#rankings"&&featureDataReady&&ratingState!=="loading")loadRatings()}
  else if(h==="#devices"||!h)selectPanel("devices");
  if(h.startsWith("#feature-")){if(featureDataReady)openLinkedFeature();else if(scroll)scrollTabs()}
- else if(h==="#sources"){$("#sources").open=true;$("#sources").scrollIntoView({block:"start"})}
+ else if(h==="#sources"){openAccordion($("#sources"));$("#sources").scrollIntoView({block:"start"})}
  else if(scroll)scrollTabs();
 }
 tabs.forEach((t,i)=>{
