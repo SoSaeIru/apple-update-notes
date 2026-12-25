@@ -34,7 +34,7 @@
     "availability": "정식 기능",
     "addedAt": null,
     "updatedAt": null,
-    "verifiedAt": null
+    "verifiedAt": "2026-12-25"
   },
   {
     "id": "airpods-firmware",
@@ -43,8 +43,8 @@
     "status": "기존 기능 활용",
     "benefit": "내 AirPods에 최신 펌웨어가 적용됐는지 공식 목록과 비교할 수 있습니다.",
     "steps": [
-      "AirPods을 iPhone 또는 iPad에 연결합니다.",
-      "설정에서 AirPods 이름을 탭하고 펌웨어 버전을 확인합니다.",
+      "AirPods을 iPhone·iPad 또는 Mac에 연결합니다.",
+      "iPhone·iPad: 설정 → Bluetooth → AirPods 이름 옆 정보 버튼 → 정보에서 펌웨어 버전을 확인합니다. Mac: 시스템 설정 → Bluetooth → AirPods 옆 정보 버튼에서 확인합니다.",
       "Apple 공식 펌웨어 목록에서 내 모델의 최신 버전을 비교합니다."
     ],
     "caution": "AirPods는 모델마다 펌웨어 버전이 다르며, 일반적으로 충전과 연결 상태에서 자동 업데이트됩니다.",
@@ -52,7 +52,8 @@
     "devices": [
       "AirPods",
       "iPhone",
-      "iPad"
+      "iPad",
+      "Mac"
     ],
     "categories": [
       "기기 관리",
@@ -64,14 +65,14 @@
       "펌웨어",
       "버전"
     ],
-    "os": "지원되는 iOS·iPadOS 및 AirPods 펌웨어",
+    "os": "지원되는 최신 iOS·iPadOS 또는 macOS 및 AirPods 펌웨어",
     "compatibility": "모델별 펌웨어 확인",
     "korea": "지원",
     "level": "초급",
     "availability": "정식 기능",
     "addedAt": null,
-    "updatedAt": null,
-    "verifiedAt": null
+    "updatedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25"
   },
   {
     "id": "mac-update",
@@ -105,7 +106,7 @@
     "availability": "정식 기능",
     "addedAt": null,
     "updatedAt": null,
-    "verifiedAt": null
+    "verifiedAt": "2026-12-25"
   },
   {
     "id": "beta-check",
@@ -145,8 +146,14 @@
     "level": "초급",
     "availability": "정식 기능",
     "addedAt": null,
-    "updatedAt": null,
-    "verifiedAt": null
+    "updatedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "sources": [
+      {
+        "label": "Apple 베타 소프트웨어 FAQ",
+        "url": "https://beta.apple.com/faq"
+      }
+    ]
   },
   {
     "id": "music-focus-listening-history",
@@ -202,7 +209,8 @@
     ],
     "addedAt": "2026-12-25",
     "updatedAt": "2026-12-25",
-    "verifiedAt": "2026-12-25"
+    "verifiedAt": "2026-12-25",
+    "videoId": "m8mHxkisRd8"
   },
   {
     "id": "watch-ping-iphone-flash",
@@ -248,7 +256,8 @@
     ],
     "addedAt": "2026-12-25",
     "updatedAt": "2026-12-25",
-    "verifiedAt": "2026-12-25"
+    "verifiedAt": "2026-12-25",
+    "videoId": "BSzTRALbf7Y"
   },
   {
     "id": "universal-control",
