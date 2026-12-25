@@ -25,6 +25,9 @@ summary:hover{background:#f8fbff}.device-summary{display:grid;grid-template-colu
 footer{background:#e7edf5;color:#64768c;padding:24px 18px;font-size:13px}footer .foot p{margin:5px 0}
 #empty{display:none;text-align:center;padding:25px;color:#6c7c93}
 @media(max-width:750px){header{padding:42px 18px}.heading{display:none}.device-summary{grid-template-columns:1fr auto;gap:4px}.name,.stable,.beta,.date{grid-column:1}.chev{grid-column:2;grid-row:1/5}.cards{grid-template-columns:1fr}h2{font-size:22px}}
+
+.feature-controls{display:block}.feature-controls label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:#536580}.feature-controls input,.feature-controls select{width:100%;min-width:0;color:#16223b;font:inherit;font-size:14px;padding:10px;border:1px solid #c4d2e5;border-radius:9px;background:#fff}.feature-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.feature-controls button{border-radius:9px}.resultline{font-size:13px;color:#65758d;margin:14px 2px}.feature-tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.feature-tag{font-size:11px;color:#52657f;border:1px solid #dce5f0;border-radius:20px;padding:2px 8px}.feature-meta{font-size:12px;color:#65758d;margin:10px 0 0}.feature-facts{margin:12px 0;display:grid;grid-template-columns:78px 1fr;gap:6px 10px}.feature-facts dt{font-weight:700;color:#52657f}.feature-facts dd{margin:0;word-break:break-word}.pager{display:flex;align-items:center;justify-content:center;gap:16px;margin:20px 0}.pager[hidden]{display:none}.pager button:disabled{opacity:.4;cursor:default}.empty-feature{grid-column:1/-1;color:#65758d;text-align:center;padding:30px;background:#fff;border-radius:14px}select:focus-visible{outline:3px solid #ffb957;outline-offset:3px}.feature{scroll-margin:15px}
+@media(max-width:750px){.feature-selects{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-meta{font-size:11px}}
 </style>
 </head>
 <body>
@@ -40,7 +43,22 @@ footer{background:#e7edf5;color:#64768c;padding:24px 18px;font-size:13px}footer 
 <div class="heading"><span>기기 / 운영체제</span><span>정식판</span><span>개발자 베타</span><span>정식 배포일</span><span></span></div>
 <div id="devicesList">최신 정보를 불러오고 있습니다…</div><p id="empty">검색 결과가 없습니다.</p>
 <div class="notice">정식판이 아닌 개발자 베타는 오류·배터리 소모·앱 호환성 문제가 생길 수 있습니다. 루머와 미공개 기능을 확정된 기능처럼 표시하지 않습니다.</div>
-<h2 id="features">체감할 만한 변화와 실용 기능</h2><p class="sub">카드를 눌러 단계별 사용법, 제한사항, 공식 출처를 확인하세요. 일부는 새 기능이 아니라 기존 기능의 활용 팁입니다.</p><div id="featureList" class="cards"></div>
+<h2 id="features">유용한 기능·활용법</h2><p class="sub">기기와 목적에 맞는 기능을 검색하세요. 제목을 누르면 사용법과 지원 조건이 열립니다.</p>
+<div class="feature-controls controls">
+ <label class="search-field">기능 검색<input id="featureSearch" type="search" placeholder="예: 아이폰 찾기, 사진, 집중 모드" autocomplete="off"></label>
+ <div class="feature-selects">
+  <label>기기<select id="featureDevice"><option value="">전체 기기</option></select></label>
+  <label>활용 목적<select id="featureCategory"><option value="">전체 분류</option></select></label>
+  <label>숙련도<select id="featureLevel"><option value="">전체</option></select></label>
+  <label>제공 상태<select id="featureAvailability"><option value="">전체</option></select></label>
+  <label>한국 지원<select id="featureKorea"><option value="">전체</option></select></label>
+  <label>정렬<select id="featureSort"><option value="new">최근 등록순</option><option value="updated">최근 수정순</option><option value="name">가나다순</option></select></label>
+ </div>
+ <button id="featureReset" type="button">필터 초기화</button>
+</div>
+<div class="resultline"><p id="featureCount" role="status" aria-live="polite">자료를 불러오는 중…</p></div>
+<div id="featureList" class="cards"></div>
+<div id="featurePager" class="pager" hidden><button id="featurePrev" type="button">이전</button><span id="featurePage"></span><button id="featureNext" type="button">다음</button></div>
 <h2 id="sources">공식 출처·운영 기준</h2><p class="sub">자동 수집에 문제가 발생하면 마지막으로 검증된 정보가 유지됩니다. 웹페이지의 확인일과 Apple 공식 링크를 함께 확인해 주세요.</p>
 <div class="notice" style="background:white;border-color:#dae5f3"><p><a href="https://developer.apple.com/news/releases/" target="_blank" rel="noopener">Apple Developer 릴리스·빌드 목록</a></p><p><a href="https://support.apple.com/en-us/100100" target="_blank" rel="noopener">Apple 보안 업데이트</a></p><p><a href="https://support.apple.com/ko-kr/106340" target="_blank" rel="noopener">AirPods 펌웨어 안내</a></p><p><a href="https://support.apple.com/ko-kr/118575" target="_blank" rel="noopener">iPhone·iPad 업데이트 사용법</a></p></div>
 </main>
@@ -52,11 +70,54 @@ const allowed=x=>/^https:\/\/(developer\.apple\.com|support\.apple\.com)\//.test
 let selected="all",term="";
 function version(x){return x?esc(x.version)+(x.build?" · "+esc(x.build):""):"기종별 공식 확인"}
 function deviceCard(x){return '<details class="row" data-group="'+esc(x.group)+'" data-search="'+esc([x.name,x.os,x.stable?.version,x.beta?.version,x.note].join(" ").toLocaleLowerCase())+'"><summary class="device-summary"><span class="name">'+esc(x.icon||"●")+' '+esc(x.name)+'<small>'+esc(x.os)+'</small></span><span class="stable">'+version(x.stable)+'</span><span class="beta">'+(x.beta?"베타 "+version(x.beta):"베타 확인 없음")+'</span><span class="date">'+esc(x.stable?.date||"기기별 확인")+'</span><span class="chev">⌄</span></summary><div class="more"><span class="pill">공식 릴리스 확인</span> '+(x.beta?'<span class="pill warn">개발자 베타</span>':"")+'<h3>업데이트 안내</h3><p>'+esc(x.note||"세부 기능은 공식 릴리스 노트를 확인하세요.")+'</p><h3>버전과 빌드</h3><p>정식판: <b>'+version(x.stable)+'</b>'+(x.stable?" ("+esc(x.stable.date)+")":"")+'<br>베타: <b>'+version(x.beta)+'</b>'+(x.beta?" ("+esc(x.beta.date)+")":"")+'</p><p>기종·국가·언어·설치한 OS에 따라 실제 제공 버전이 다릅니다.</p><p><a href="'+allowed(x.support)+'" target="_blank" rel="noopener">Apple 공식 안내 확인</a> · <a href="https://developer.apple.com/news/releases/" target="_blank" rel="noopener">전체 배포 기록</a></p></div></details>'}
-function featureCard(x){return '<details class="feature" data-group="'+esc(x.group)+'" data-search="'+esc([x.title,x.benefit,...x.steps].join(" ").toLocaleLowerCase())+'"><summary><span class="pill">'+esc(x.status)+'</span><strong>'+esc(x.title)+'　⌄</strong><div class="desc">'+esc(x.benefit)+'</div></summary><div class="more"><h3>따라 하기</h3><ol>'+x.steps.map(s=>"<li>"+esc(s)+"</li>").join("")+'</ol><h3>주의사항</h3><p>'+esc(x.caution)+'</p><p><a href="'+allowed(x.link)+'" target="_blank" rel="noopener">Apple 공식 사용법 보기</a></p></div></details>'}
-function applyFilters(){let visible=0;document.querySelectorAll('[data-search]').forEach(el=>{const ok=(selected==="all"||el.dataset.group===selected)&&(!term||el.dataset.search.includes(term));el.hidden=!ok;el.style.display=ok?"":"none";if(ok)visible++});$("#empty").style.display=visible?"none":"block"}
-document.querySelectorAll("[data-group].unused").forEach(()=>{});
+const clean=s=>String(s??"").normalize("NFKC").toLocaleLowerCase().replace(/[\s·ㆍ_\-]+/g,"");
+const asArray=x=>Array.isArray(x)?x:[];
+const deviceAliases={"iPhone":"아이폰","iPad":"아이패드","Mac":"맥 맥북","Apple Watch":"애플워치 워치","AirPods":"에어팟","Apple TV":"애플TV 애플티비","HomePod":"홈팟","Vision Pro":"비전프로"};
+const sourceUrl=x=>{try{const u=new URL(x);return u.protocol==="https:"&&["support.apple.com","developer.apple.com","www.apple.com","apple.com","beta.apple.com"].includes(u.hostname)?u.href:null}catch{return null}};
+let features=[],page=1;
+const pageSize=12;
+function searchText(x){return clean([x.title,x.benefit,x.status,x.availability,x.os,x.compatibility,x.korea,x.level,x.caution,...asArray(x.steps),...asArray(x.devices),...asArray(x.devices).map(d=>deviceAliases[d]||""),...asArray(x.categories),...asArray(x.tags)].join(" "))}
+function featureCard(x){
+ const tags=[...asArray(x.devices),...asArray(x.categories)].map(t=>'<span class="feature-tag">'+esc(t)+'</span>').join("");
+ const facts=[["지원 OS",x.os],["호환 기기",x.compatibility],["한국 지원",x.korea],["제공 상태",x.availability],["숙련도",x.level],["등록일",x.addedAt],["수정일",x.updatedAt],["최종 검증일",x.verifiedAt]].map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v||"기록 없음")+'</dd>').join("");
+ const links=[{label:"Apple 공식 사용법",url:x.link},...asArray(x.sources)].map(s=>{const href=sourceUrl(s.url);return href?'<li><a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a></li>':""}).join("");
+ return '<details class="feature" id="feature-'+esc(x.id)+'"><summary><span class="pill">'+esc(x.status)+'</span><strong>'+esc(x.title)+'　⌄</strong><div class="feature-tags">'+tags+'</div><div class="desc">'+esc(x.benefit)+'</div><p class="feature-meta">'+esc(x.korea||"한국 지원 확인 필요")+' · '+esc(x.level||"난이도 미분류")+(x.addedAt?' · '+esc(x.addedAt):'')+'</p></summary><div class="more"><h3>지원 조건</h3><dl class="feature-facts">'+facts+'</dl><h3>따라 하기</h3><ol>'+asArray(x.steps).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><h3>주의사항</h3><p>'+esc(x.caution)+'</p><h3>공식 출처</h3><ul>'+links+'</ul><p><a href="#feature-'+esc(x.id)+'">이 기능의 바로가기</a></p></div></details>'
+}
+function applyFilters(){let visible=0;document.querySelectorAll('#devicesList [data-search]').forEach(el=>{const ok=(selected==="all"||el.dataset.group===selected)&&(!term||el.dataset.search.includes(term));el.hidden=!ok;el.style.display=ok?"":"none";if(ok)visible++});$("#empty").style.display=visible?"none":"block"}
+const featureInputs=["featureSearch","featureDevice","featureCategory","featureLevel","featureAvailability","featureKorea","featureSort"];
+function getMatches(){
+ const q=$("#featureSearch").value.trim().split(/\s+/).filter(Boolean).map(clean);
+ const d=$("#featureDevice").value,c=$("#featureCategory").value,l=$("#featureLevel").value,a=$("#featureAvailability").value,k=$("#featureKorea").value,s=$("#featureSort").value;
+ const dateKey=s==="updated"?"updatedAt":"addedAt";
+ return features.filter(x=>(!d||asArray(x.devices).includes(d))&&(!c||asArray(x.categories).includes(c))&&(!l||x.level===l)&&(!a||x.availability===a)&&(!k||x.korea===k)&&q.every(t=>x.search.includes(t))).sort((a,b)=>s==="name"?a.title.localeCompare(b.title,"ko"):(b[dateKey]||"").localeCompare(a[dateKey]||"")||a.title.localeCompare(b.title,"ko"))
+}
+function renderFeatures(){
+ const found=getMatches(),pages=Math.max(1,Math.ceil(found.length/pageSize));page=Math.max(1,Math.min(page,pages));
+ $("#featureCount").textContent="검색 결과 "+found.length.toLocaleString("ko-KR")+"개 / 전체 "+features.length.toLocaleString("ko-KR")+"개";
+ $("#featureList").innerHTML=found.length?found.slice((page-1)*pageSize,page*pageSize).map(featureCard).join(""):'<p class="empty-feature">검색 조건에 맞는 기능이 없습니다. 검색어나 필터를 바꿔 보세요.</p>';
+ $("#featurePager").hidden=pages===1;$("#featurePage").textContent=page+" / "+pages;$("#featurePrev").disabled=page===1;$("#featureNext").disabled=page===pages;
+}
+function options(id,key){
+ const values=[...new Set(features.flatMap(x=>Array.isArray(x[key])?x[key]:x[key]?[x[key]]:[]))].sort((a,b)=>a.localeCompare(b,"ko"));
+ const el=$("#"+id),first=el.options[0];
+ el.replaceChildren(first,...values.map(v=>new Option(v,v)))
+}
+function resetFeatures(){featureInputs.forEach(id=>$("#"+id).value=id==="featureSort"?"new":"");page=1}
+function openLinkedFeature(){
+ const hash=location.hash;if(!hash.startsWith("#feature-"))return;
+ const id=hash.slice(9);if(!features.some(x=>x.id===id))return;
+ resetFeatures();const found=getMatches(),i=found.findIndex(x=>x.id===id);if(i<0)return;
+ page=Math.floor(i/pageSize)+1;renderFeatures();const el=document.getElementById("feature-"+id);if(el){el.open=true;el.scrollIntoView({block:"start"})}
+}
 document.querySelectorAll("button[data-group]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.group;document.querySelectorAll("button[data-group]").forEach(t=>t.setAttribute("aria-pressed",String(t===b)));applyFilters()}));
 $("#q").addEventListener("input",e=>{term=e.target.value.trim().toLocaleLowerCase();applyFilters()});
-Promise.all([fetch("data/releases.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),fetch("data/features.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()})]).then(([r,f])=>{if(!Array.isArray(r.devices)||!Array.isArray(f))throw Error("data");$("#devicesList").innerHTML=r.devices.map(deviceCard).join("");$("#featureList").innerHTML=f.map(featureCard).join("");$("#checked").textContent="공식 기록 확인: "+r.last_checked;$("#lastDate").textContent=r.last_checked;applyFilters()}).catch(err=>{$("#devicesList").textContent="정보를 불러오지 못했습니다. Apple 공식 릴리스 페이지를 확인해 주세요.";$("#checked").textContent="자료 확인 필요";console.error(err)});
+featureInputs.forEach(id=>$("#"+id).addEventListener(id==="featureSearch"?"input":"change",()=>{page=1;renderFeatures()}));
+$("#featureReset").addEventListener("click",()=>{resetFeatures();renderFeatures()});
+$("#featurePrev").addEventListener("click",()=>{page--;renderFeatures();$("#featureCount").scrollIntoView({block:"nearest"})});
+$("#featureNext").addEventListener("click",()=>{page++;renderFeatures();$("#featureCount").scrollIntoView({block:"nearest"})});
+window.addEventListener("hashchange",openLinkedFeature);
+const getJson=path=>fetch(path,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+getJson("data/releases.json").then(r=>{if(!Array.isArray(r.devices))throw Error("release data");$("#devicesList").innerHTML=r.devices.map(deviceCard).join("");$("#checked").textContent="공식 기록 확인: "+r.last_checked;$("#lastDate").textContent=r.last_checked;applyFilters()}).catch(err=>{$("#devicesList").textContent="업데이트 정보를 불러오지 못했습니다. Apple 공식 릴리스 페이지를 확인해 주세요.";$("#checked").textContent="자료 확인 필요";console.error(err)});
+getJson("data/features.json").then(f=>{if(!Array.isArray(f))throw Error("feature data");features=f.map(x=>({...x,search:searchText(x)}));[["featureDevice","devices"],["featureCategory","categories"],["featureLevel","level"],["featureAvailability","availability"],["featureKorea","korea"]].forEach(([id,key])=>options(id,key));renderFeatures();openLinkedFeature()}).catch(err=>{$("#featureCount").textContent="기능 자료를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.";console.error(err)});
 </script>
 </body></html>
